@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -150,6 +150,12 @@ footer a{color:var(--gold)}
 header nav a{white-space:nowrap}
 @media(max-width:520px){.brand span{display:none}header nav{gap:12px;font-size:.8rem}.auth-btn{padding:6px 14px}}
 </style>
+<style>
+html.locked main,html.locked nav,html.locked footer{display:none}
+#gate{display:none}
+html.locked #gate{display:block;text-align:center;padding:18vh 24px}
+#gate p{margin:0 0 20px}
+</style>
 </head>
 <body>
 
@@ -164,6 +170,13 @@ header nav a{white-space:nowrap}
     <div id="authSlot"></div>
   </div>
 </header>
+
+<div id="gate" lang="ar" dir="rtl">
+  <h2>منصة KERO</h2>
+  <p id="gateMsg">جاري التحميل…</p>
+  <button class="auth-btn" id="gateBtn" type="button" hidden>تسجيل الدخول</button>
+  <noscript><p>لازم تفعّل JavaScript عشان تسجل دخول.</p></noscript>
+</div>
 
 <main id="top">
 <div class="hero">
@@ -265,6 +278,9 @@ header nav a{white-space:nowrap}
 })();
 </script>
 <script src="firebase-config.js"></script>
+<script>
+setTimeout(function(){var b=document.getElementById('gateBtn');if(b.hidden)document.getElementById('gateMsg').textContent='التحميل اتأخر، اتأكد من النت واعمل تحديث للصفحة'},10000);
+</script>
 <script type="module">
 (async function(){
 const cfg=window.KERO_FIREBASE||{},stub=window.KERO_AUTH_STUB;
@@ -301,6 +317,7 @@ $('#amF').onsubmit=async ev=>{ev.preventDefault();msg('');const e=$('#amE').valu
  try{mode==='up'?await api.emailUp(e,p,$('#amName').value.trim()):await api.emailIn(e,p);close();render(api.current())}catch(x){msg(msgOf(x))}};
 $('#amR').onclick=async()=>{const e=$('#amE').value.trim();if(!e){msg('اكتب الإيميل الأول وبعدين دوس "نسيت الباسورد"');return}try{await api.reset(e);msg('بعتنالك رسالة على الإيميل لتغيير الباسورد (شوف الـ Spam كمان)',true)}catch(x){msg(msgOf(x))}};
 function render(u){
+  document.documentElement.classList.toggle('locked',!u);
   if(!u){slot.innerHTML='<button class="auth-btn" type="button">دخول</button>';slot.firstChild.onclick=()=>open('in');return}
   const nm=u.displayName||(u.email||'').split('@')[0]||'User',ini=esc(nm.trim().charAt(0).toUpperCase());
   slot.innerHTML='<button class="auth-av" type="button" aria-label="الحساب">'+(u.photoURL?'<img src="'+esc(u.photoURL)+'" alt="" referrerpolicy="no-referrer">':ini)+'</button><div class="auth-menu" hidden><b>'+esc(nm)+'</b><span>'+esc(u.email)+'</span><button class="auth-btn" type="button" style="width:100%">تسجيل الخروج</button></div>';
@@ -308,7 +325,9 @@ function render(u){
   menu.querySelector('button').onclick=async()=>{await api.out();render(null)};
 }
 document.addEventListener('click',e=>{const m=slot.querySelector('.auth-menu');if(m&&!slot.contains(e.target))m.hidden=true});
-render(null);api.onAuth(render);
+const gb=document.getElementById('gateBtn');gb.onclick=()=>open('in');
+render(null);
+api.onAuth(u=>{render(u);document.getElementById('gateMsg').textContent='سجّل دخولك عشان تشوف الملخصات وبنوك الأسئلة';gb.hidden=false});
 })();
 </script>
 </body>
