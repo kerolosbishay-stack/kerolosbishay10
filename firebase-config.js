@@ -1,4 +1,4 @@
-window.firebaseConfig = {
+window.KERO_FIREBASE = {
   apiKey: "AIzaSyA-onk57BgdHft40ZXQCtY3lap-vSd_2Ew",
   authDomain: "kerolosbishay.firebaseapp.com",
   projectId: "kerolosbishay",
