@@ -558,7 +558,7 @@ async function real(){
   var V='12.5.0',b='https://www.gstatic.com/firebasejs/'+V+'/';
   var A=await import(b+'firebase-app.js'),I=await import(b+'firebase-ai.js');
   var app=A.initializeApp(cfg,'kero-ai');
-  if(C.appCheckSiteKey){var K=await import(b+'firebase-app-check.js');K.initializeAppCheck(app,{provider:new K.ReCaptchaV3Provider(C.appCheckSiteKey),isTokenAutoRefreshEnabled:true})}
+  if(C.appCheckSiteKey){var K=await import(b+'firebase-app-check.js');K.initializeAppCheck(app,{provider:new K.ReCaptchaEnterpriseProvider(C.appCheckSiteKey),isTokenAutoRefreshEnabled:true})}
   var ai=I.getAI(app,{backend:new I.GoogleAIBackend()});
   var model=I.getGenerativeModel(ai,{model:C.model||'gemini-3.5-flash-lite',systemInstruction:sys(),generationConfig:{temperature:.5,maxOutputTokens:1100}});
   var chat=model.startChat({history:[]});

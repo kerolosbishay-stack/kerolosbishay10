@@ -2,9 +2,9 @@
 // 1) In the Firebase console enable AI Services > AI Logic (Gemini Developer API).
 // 2) Then change enabled to true. The assistant button appears for logged-in students only.
 window.KERO_AI = {
-  enabled:true,
+  enabled: true,
   // Model names change over time: check "Firebase AI Logic > Models" and use a current Flash / Flash-Lite name.
   model: "gemini-3.5-flash-lite",
-  // Optional: reCAPTCHA v3 site key if you turn on Firebase App Check for AI Logic (recommended).
-  appCheckSiteKey: ""
+  // reCAPTCHA Enterprise (Fraud Defense) site key used by Firebase App Check.
+  appCheckSiteKey: "6Lc8XlAuAAAAAEcgkdDv9C0ntm_epsYKU9bBOPUV"
 };
