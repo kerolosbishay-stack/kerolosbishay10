@@ -2,7 +2,7 @@
 <html lang="en" class="locked">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kerolos Bishay | Graphic Designer & Biochemistry Student</title>
 <meta name="description" content="Kerolos Bishay (KERO) is a graphic designer and biochemistry student at the Faculty of Science. Read about his work and download his study notes for every level.">
 <meta name="keywords" content="Kerolos Bishay, KERO, graphic designer, biochemistry student, Faculty of Science, study notes, general chemistry, general physics, general zoology">
@@ -251,6 +251,43 @@ footer{border-top:1px solid rgba(0,229,255,.2)}
 .ex-row.next{background:rgba(0,229,255,.1);border-radius:10px;padding-left:8px;padding-right:8px}
 .ex-src{margin-top:8px;font-size:.78rem;color:var(--muted);opacity:.8}
 </style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KERO"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style id="app-ai-css">
+header{padding-top:env(safe-area-inset-top)}
+button.btn{background:transparent;cursor:pointer}button.btn[hidden]{display:none}
+.btn svg{vertical-align:-3px;margin-right:6px}
+#aiFab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:55;width:62px;height:62px;border-radius:50%;border:2px solid #00e5ff;background:radial-gradient(circle at 30% 25%,#1a63ff,#031a55);color:#fff;display:none;place-items:center;cursor:pointer;box-shadow:0 0 22px rgba(0,229,255,.75),0 0 60px rgba(0,119,255,.55),inset 0 0 14px rgba(0,229,255,.35);animation:gPulse 2.6s ease-in-out infinite}
+#aiFab span{position:absolute;top:-6px;left:-6px;font:800 .6rem var(--display);background:#00e5ff;color:#02102e;padding:2px 6px;border-radius:999px;letter-spacing:.06em}
+#aiPanel{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:58;width:min(430px,calc(100vw - 24px));height:min(680px,calc(100dvh - 24px - env(safe-area-inset-top)));display:flex;flex-direction:column;border:1px solid rgba(0,229,255,.55);border-radius:24px;background:linear-gradient(160deg,rgba(4,22,66,.96),rgba(2,8,32,.97));box-shadow:0 0 50px rgba(0,119,255,.45),0 0 0 1px rgba(0,229,255,.12) inset;overflow:hidden}
+#aiPanel[hidden]{display:none}
+.ai-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(0,229,255,.25)}
+.ai-h b{font:800 1rem var(--display);color:#fff;text-shadow:0 0 12px #00e5ff}.ai-h small{display:block;font:400 .95rem var(--arabic);color:var(--muted);direction:rtl}
+.ai-dot{width:10px;height:10px;border-radius:50%;background:#35f0a0;box-shadow:0 0 10px #35f0a0}
+.ai-h button{margin-left:auto;background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.25rem;padding:4px 8px}
+.ai-h button+button{margin-left:0}
+.ai-msgs{flex:1;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.ai-m{max-width:88%;padding:10px 14px;border-radius:18px;font:400 1.15rem/1.65 var(--arabic);word-wrap:break-word;overflow-wrap:anywhere}
+.ai-m.u{align-self:flex-end;background:linear-gradient(135deg,#0a5cff,#00b4ff);color:#fff;border-bottom-right-radius:6px}
+.ai-m.b{align-self:flex-start;background:rgba(0,229,255,.09);border:1px solid rgba(0,229,255,.25);color:#eaf6ff;border-bottom-left-radius:6px}
+.ai-m.err{border-color:#ff8a7a;color:#ffd2ca}
+.ai-m ul{margin:6px 18px}.ai-m pre{background:rgba(0,0,0,.35);padding:8px 10px;border-radius:10px;direction:ltr;text-align:left;overflow:auto;font:400 .85rem/1.5 monospace;margin:6px 0}.ai-m code{background:rgba(0,0,0,.3);padding:1px 5px;border-radius:6px;direction:ltr;unicode-bidi:embed;font-size:.9em}
+.ai-typing span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#00e5ff;animation:aiB 1s infinite}.ai-typing span:nth-child(2){animation-delay:.15s}.ai-typing span:nth-child(3){animation-delay:.3s}
+@keyframes aiB{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.ai-chips{display:flex;gap:8px;flex-wrap:wrap;padding:4px 14px 8px;direction:rtl}
+.ai-chips button{background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.4);color:#bff1ff;border-radius:999px;padding:6px 14px;font:400 1.05rem var(--arabic);cursor:pointer}
+.ai-chips button:hover{background:rgba(0,229,255,.25)}
+.ai-f{display:flex;gap:8px;padding:10px 12px 8px;border-top:1px solid rgba(0,229,255,.25)}
+.ai-f textarea{flex:1;resize:none;max-height:110px;padding:11px 14px;border-radius:16px;border:1px solid rgba(0,229,255,.4);background:rgba(2,8,32,.8);color:#fff;font:400 1.1rem/1.5 var(--arabic)}
+.ai-f textarea:focus{outline:2px solid #00e5ff}
+.ai-f button{width:46px;border-radius:50%;border:0;background:#00e5ff;color:#02102e;cursor:pointer;box-shadow:0 0 16px rgba(0,229,255,.7);display:grid;place-items:center}
+.ai-f button:disabled{opacity:.4;cursor:default}
+.ai-note{padding:0 14px 10px;font:400 .88rem var(--arabic);color:var(--muted);text-align:center;direction:rtl}
+@media(max-width:520px){#aiPanel{right:8px;left:8px;bottom:8px;width:auto;height:calc(100dvh - 16px - env(safe-area-inset-top))}}
+@media(prefers-reduced-motion:reduce){#aiFab,.ai-typing span{animation:none}}
+</style>
 </head>
 <body><div class="bgfx" aria-hidden="true"><i style="left:6%;top:10%;width:22px;height:22px;animation-delay:-0.0s"></i><i style="left:88%;top:14%;width:16px;height:16px;animation-delay:-0.9s"></i><i style="left:10%;top:52%;width:14px;height:14px;animation-delay:-1.8s"></i><i style="left:80%;top:58%;width:26px;height:26px;animation-delay:-2.7s"></i><i style="left:48%;top:6%;width:12px;height:12px;animation-delay:-3.6s"></i><i style="left:93%;top:36%;width:12px;height:12px;animation-delay:-4.5s"></i><i style="left:3%;top:80%;width:18px;height:18px;animation-delay:-5.4s"></i><i style="left:62%;top:88%;width:16px;height:16px;animation-delay:-0.3s"></i><i style="left:30%;top:92%;width:10px;height:10px;animation-delay:-1.2s"></i><i style="left:70%;top:30%;width:10px;height:10px;animation-delay:-2.1s"></i><i style="left:22%;top:28%;width:12px;height:12px;animation-delay:-3.0s"></i><i style="left:55%;top:70%;width:12px;height:12px;animation-delay:-3.9s"></i></div>
 
@@ -292,6 +329,7 @@ footer{border-top:1px solid rgba(0,229,255,.2)}
       <div class="cta">
         <a class="btn solid" href="#notes">Study notes</a>
         <a class="btn line" href="#contact">Get in touch</a>
+        <button id="installBtn" class="btn line" type="button" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>ثبّت التطبيق</button>
       </div>
     </div>
     <div class="logo-stage">
@@ -438,6 +476,7 @@ api.onAuth(u=>{render(u);document.getElementById('gateMsg').textContent='سجّ�
 (function(){
 var el=document.getElementById('exam');if(!el)return;
 var EX=[['2026-12-27','CHEM100','كيمياء عامة (1)'],['2026-12-29','UR001','متطلب جامعة إجباري (1)'],['2026-12-31','MATH101','رياضيات عامة (1)'],['2027-01-03','PHYS100','فيزياء عامة (1)'],['2027-01-10','BMIC101','نبات عام'],['2027-01-12','UR003','متطلب جامعة إجباري 3'],['2027-01-17','ZOOL100','حيوان عام (1)']];
+window.KERO_EXAMS=EX;
 var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],SH=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var st=function(d){return new Date(d+'T09:00:00+02:00')},en=function(d){return new Date(d+'T11:00:00+02:00')};
 function parts(d){return d.split('-').map(Number)}
@@ -467,6 +506,89 @@ function tick(){
   box.innerHTML='<div class="ex-cd"><div><b>'+d+'</b><small>يوم</small></div><div><b>'+p(h)+'</b><small>ساعة</small></div><div><b>'+p(m)+'</b><small>دقيقة</small></div><div><b>'+p(c)+'</b><small>ثانية</small></div></div>';
 }
 tick();setInterval(tick,1000);
+})();
+</script>
+<script src="ai-config.js"></script>
+<script>
+(function(){
+if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+var btn=document.getElementById('installBtn');if(!btn)return;
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
+var dp=null,ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;btn.hidden=false});
+addEventListener('appinstalled',function(){btn.hidden=true;dp=null});
+if(ios)btn.hidden=false;
+btn.addEventListener('click',function(){
+  if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;btn.hidden=true});return}
+  var m=document.createElement('div');m.className='am';
+  m.innerHTML='<div class="am-card" role="dialog" aria-modal="true"><button class="am-x" type="button" aria-label="إغلاق">×</button><h3>تثبيت التطبيق</h3><div class="am-sub">ADD TO HOME SCREEN</div><p style="font-size:1.25rem;line-height:1.9">في سفاري (آيفون / آيباد):<br>1) دوس على زرار المشاركة <b>⬆︎</b> اللي تحت.<br>2) اختار <b>Add to Home Screen</b>.<br>3) دوس <b>Add</b>.</p><p class="am-p">بعدها هتلاقي أيقونة KERO على شاشتك وتفتح زي أي تطبيق.</p></div>';
+  m.addEventListener('click',function(e){if(e.target===m||e.target.className==='am-x')m.remove()});document.body.appendChild(m)});
+})();
+</script>
+<script>
+(function(){
+var C=window.KERO_AI||{},stub=window.KERO_AI_STUB,cfg=window.KERO_FIREBASE||{};
+if(!stub&&(!C.enabled||!cfg.apiKey))return;
+var root=document.documentElement,be=null,count=0,busy=false,last=0;
+var fab=document.createElement('button');fab.id='aiFab';fab.type='button';fab.setAttribute('aria-label','مساعد KERO AI');
+fab.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>AI</span>';
+var panel=document.createElement('section');panel.id='aiPanel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','KERO AI');
+panel.innerHTML='<div class="ai-h"><i class="ai-dot"></i><div><b>KERO AI</b><small>مساعد المذاكرة بتاعك</small></div><button type="button" id="aiReset" title="محادثة جديدة" aria-label="محادثة جديدة">↺</button><button type="button" id="aiClose" aria-label="إغلاق">✕</button></div><div class="ai-msgs" id="aiMsgs"></div><div class="ai-chips" id="aiChips"></div><form class="ai-f" id="aiForm"><textarea id="aiIn" rows="1" maxlength="800" placeholder="اسأل في أي مادة…" dir="auto" aria-label="اكتب سؤالك"></textarea><button type="submit" id="aiSend" aria-label="إرسال"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form><div class="ai-note">ممكن يغلط، راجع ملخصاتك. الأسئلة بتتعالج بذكاء اصطناعي من جوجل (Gemini)، فماتكتبش بياناتك الشخصية.</div>';
+document.body.appendChild(fab);document.body.appendChild(panel);
+var msgs=panel.querySelector('#aiMsgs'),inp=panel.querySelector('#aiIn'),sendB=panel.querySelector('#aiSend'),chips=panel.querySelector('#aiChips');
+function vis(){var lk=root.classList.contains('locked');fab.style.display=lk?'none':'grid';if(lk)panel.hidden=true}
+new MutationObserver(vis).observe(root,{attributes:true,attributeFilter:['class']});vis();
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function md(s){s=esc(s).replace(/```(?:\w+)?\n?([\s\S]*?)```/g,'<pre>$1</pre>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>');
+  s=s.replace(/^(?:[-*•]\s+.+(?:\n|$))+/gm,function(b){return '<ul>'+b.trim().split('\n').map(function(l){return '<li>'+l.replace(/^[-*•]\s+/,'')+'</li>'}).join('')+'</ul>'});
+  return s.replace(/\n/g,'<br>').replace(/<br>(<\/?(?:ul|pre))/g,'$1').replace(/(<\/(?:ul|pre)>)<br>/g,'$1')}
+function add(cls,html){var d=document.createElement('div');d.className='ai-m '+cls;d.setAttribute('dir','auto');d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function sys(){
+  var cs=[];document.querySelectorAll('.levels > details:first-child .course').forEach(function(c){
+    var h=c.querySelector('h3'),n=((h&&h.childNodes[0])||{}).textContent||'';
+    var fs=[].map.call(c.querySelectorAll('.files li:not(.empty) > a:not(.dl)'),function(a){return a.textContent.trim()});
+    cs.push('- '+n.trim()+(fs.length?' [files: '+fs.join(' | ')+']':''))});
+  var ex=(window.KERO_EXAMS||[]).map(function(e){return e[0]+' '+e[1]+' '+e[2]+' (9-11am)'}).join('; ');
+  var today=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',dateStyle:'full'}).format(new Date());
+  return 'You are KERO AI, a friendly study assistant inside the KERO study platform made by Kerolos Bishay (graphic designer and Biochemistry student, Faculty of Science, Sohag University). The users are first-year students. Today is '+today+' (Cairo).\n'
+  +'Level 1, Term 1 courses and the files available on the platform:\n'+cs.join('\n')+'\n'
+  +'Exam schedule (January session 2026/2027): '+ex+'.\n'
+  +'Rules: Reply in the language the student writes in (Egyptian Arabic or English); keep scientific terms in English. Be concise and well structured, explain step by step, give a small example, and show the steps for math problems. When useful, point to the exact file title on the platform. Do not invent facts, numbers or references; if you are not sure, say so and suggest checking the lecture notes or the doctor. Help students understand and revise; do not help cheat in exams. Never ask for personal data. Keep answers under about 250 words unless asked for more.'}
+async function real(){
+  var V='12.5.0',b='https://www.gstatic.com/firebasejs/'+V+'/';
+  var A=await import(b+'firebase-app.js'),I=await import(b+'firebase-ai.js');
+  var app=A.initializeApp(cfg,'kero-ai');
+  if(C.appCheckSiteKey){var K=await import(b+'firebase-app-check.js');K.initializeAppCheck(app,{provider:new K.ReCaptchaV3Provider(C.appCheckSiteKey),isTokenAutoRefreshEnabled:true})}
+  var ai=I.getAI(app,{backend:new I.GoogleAIBackend()});
+  var model=I.getGenerativeModel(ai,{model:C.model||'gemini-3.5-flash-lite',systemInstruction:sys(),generationConfig:{temperature:.5,maxOutputTokens:1100}});
+  var chat=model.startChat({history:[]});
+  return{send:async function(t,cb){var r=await chat.sendMessageStream(t),acc='';for await(var ch of r.stream){acc+=ch.text();cb(acc)}return acc}}
+}
+function errMsg(e){var s=String(e&&(e.message||e.code)||e);console.error('[KERO AI]',e);
+  if(/app.?check/i.test(s))return 'المساعد محتاج إعداد App Check في Firebase.';
+  if(/quota|429|resource.?exhausted|rate/i.test(s))return 'الاستخدام وصل للحد المسموح دلوقتي، جرّب بعد شوية.';
+  if(/not.?found|404|model/i.test(s))return 'اسم الموديل محتاج تحديث في ملف ai-config.js.';
+  if(/permission|403|api.?key|not.?enabled|disabled|unauth/i.test(s))return 'المساعد لسه متفعّلش من لوحة Firebase (AI Logic).';
+  if(/import|fetch|network|load/i.test(s))return 'مش قادر أحمّل المساعد، اتأكد من النت وجرّب تاني.';
+  return 'حصلت مشكلة، جرّب تاني.'}
+function greet(){msgs.innerHTML='';add('b','أهلًا! أنا <b>KERO AI</b> 👋<br>اسألني في أي مادة من مواد المستوى الأول، أو قولّي أراجع معاك درس، أو أختبرك.');
+  chips.innerHTML='';['اشرحلي درس ببساطة','اختبرني 5 أسئلة','امتى امتحاني الجاي؟','لخّصلي نقطة'].forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){if(q==='اشرحلي درس ببساطة'||q==='لخّصلي نقطة'){inp.value=q+': ';inp.focus()}else{ask(q)}};chips.appendChild(b)})}
+async function ask(text){
+  text=(text||'').trim();if(!text||busy)return;
+  if(Date.now()-last<1500)return;last=Date.now();
+  if(++count>40){add('b err','خلّصت حد الأسئلة في الجلسة دي. اعمل تحديث للصفحة وكمّل.');return}
+  busy=true;sendB.disabled=true;chips.innerHTML='';inp.value='';inp.style.height='auto';
+  add('u',esc(text).replace(/\n/g,'<br>'));var bub=add('b','<span class="ai-typing"><span></span><span></span><span></span></span>');
+  try{if(!be)be=stub?stub:await real();var out=await be.send(text,function(acc){bub.innerHTML=md(acc);msgs.scrollTop=msgs.scrollHeight});if(!out)bub.innerHTML='ماقدرتش أطلّع إجابة، جرّب تسأل بطريقة تانية.'}
+  catch(e){bub.className='ai-m b err';bub.innerHTML=esc(errMsg(e));be=null}
+  busy=false;sendB.disabled=false;inp.focus()}
+fab.onclick=function(){panel.hidden=!panel.hidden;if(!panel.hidden){if(!msgs.children.length)greet();setTimeout(function(){inp.focus()},50)}};
+panel.querySelector('#aiClose').onclick=function(){panel.hidden=true};
+panel.querySelector('#aiReset').onclick=function(){be=stub?(stub.reset&&stub.reset(),stub):null;count=0;greet()};
+panel.querySelector('#aiForm').onsubmit=function(e){e.preventDefault();ask(inp.value)};
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(inp.value)}});
+inp.addEventListener('input',function(){inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,110)+'px'});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.hidden=true});
 })();
 </script>
 </body>
