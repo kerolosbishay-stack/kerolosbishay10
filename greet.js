@@ -5,13 +5,13 @@ const SEEN = 'kero-greet-2027-';
 
 const CSS = `
 .gr{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.82)}
-.gr-card{position:relative;width:min(420px,100%);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;padding:22px 22px 24px;text-align:center;border-radius:24px;border:2px solid rgba(0,229,255,.55);background:radial-gradient(circle at 50% 18%,#06306e,#04215c 40%,#030b24);box-shadow:0 0 40px rgba(0,229,255,.35);color:#eaf6ff;font-family:'KeroNaskh','Segoe UI',Tahoma,sans-serif}
-.gr-x{position:absolute;top:8px;left:12px;width:36px;height:36px;border:0;background:none;color:#9cc3e6;font-size:28px;cursor:pointer}
-.gr-tree{width:150px;height:auto;display:block;margin:0 auto}
-.gr-tree .l{animation:grL 1.4s ease-in-out infinite}.gr-tree .l:nth-of-type(2n){animation-delay:.7s}
-@keyframes grL{50%{opacity:.3}}
-.gr h2{margin:8px 0 0;font:700 1.75rem/1.3 'Poppins','Segoe UI',sans-serif;color:#eaf6ff;text-shadow:0 0 16px #00e5ff}
-.gr-y{font:700 2.4rem/1.2 'Poppins','Segoe UI',sans-serif;color:#E09F1F;letter-spacing:4px}
+.gr-card{position:relative;width:min(420px,100%);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;padding:22px 22px 24px;text-align:center;border-radius:24px;border:2px solid rgba(0,229,255,.55);background:radial-gradient(circle at 50% 18%,#06306e,#04215c 40%,#030b24);box-shadow:0 0 40px rgba(0,229,255,.35);color:#eaf6ff;font-family:'Poppins','KeroNaskh',sans-serif}
+.gr-x{position:absolute;z-index:1;top:8px;left:12px;width:36px;height:36px;border:0;background:none;color:#9cc3e6;font-size:28px;cursor:pointer}
+.gr-tree{display:block;width:min(100%,300px,34dvh);height:auto;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 93%,transparent);mask-composite:intersect}
+.gr h2{margin:8px 0 0;font:800 2.3rem/1.1 'Poppins','KeroNaskh',sans-serif;color:#fff;letter-spacing:1px;text-shadow:0 0 16px #00e5ff}
+.gr-c{font:600 1.45rem/1.2 'Poppins','KeroNaskh',sans-serif;color:#1be4ff;letter-spacing:2px;text-shadow:0 0 14px rgba(0,229,255,.8)}
+.gr p.gr-ar{font-size:1.9rem;line-height:1.7;margin:4px 0;text-shadow:0 0 14px rgba(0,229,255,.55)}
+.gr p.gr-tag{margin:12px 0 0;font-size:1rem;color:#bfe6ff}
 .gr p{margin:6px 0;font-size:1.15rem;line-height:1.8}
 .gr-pen{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:8px 20px;border-radius:999px;border:1px solid #00e5ff;background:none;color:#00e5ff;font:inherit;cursor:pointer}
 .gr textarea{width:100%;box-sizing:border-box;margin-top:10px;padding:12px;min-height:96px;resize:vertical;border-radius:14px;border:1px solid rgba(0,229,255,.5);background:#02102e;color:#eaf6ff;font:inherit;font-size:1rem}
@@ -22,11 +22,7 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.gr-tree .l{animation:none}}
 `;
 
-const TREE = `<svg class="gr-tree" viewBox="0 0 160 176" role="img" aria-label="شجرة الكريسماس">
-<path fill="#E09F1F" d="M80 2l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/>
-<path fill="#0f8f5f" d="M80 28l34 44H46z"/><path fill="#12a56d" d="M80 52l46 54H34z"/><path fill="#15b877" d="M80 82l60 66H20z"/>
-<rect x="68" y="148" width="24" height="24" rx="3" fill="#8a5a2b"/>
-<g><circle class="l" cx="72" cy="60" r="5" fill="#ff6b6b"/><circle class="l" cx="96" cy="68" r="5" fill="#00e5ff"/><circle class="l" cx="62" cy="96" r="5" fill="#E09F1F"/><circle class="l" cx="94" cy="100" r="5" fill="#ff6b6b"/><circle class="l" cx="48" cy="134" r="5" fill="#00e5ff"/><circle class="l" cx="82" cy="128" r="5" fill="#eaf6ff"/><circle class="l" cx="114" cy="136" r="5" fill="#E09F1F"/></g></svg>`;
+const TREE = `<img class="gr-tree" src="tree.webp" width="720" height="837" alt="شجرة كريسماس من حلقات البنزين فوقها لوجو KERO">`;
 
 const PEN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
 
@@ -41,14 +37,15 @@ function show(user, send) {
   box = document.createElement('div'); box.className = 'gr'; box.dir = 'rtl';
   box.innerHTML = `<div class="gr-card" role="dialog" aria-modal="true" aria-labelledby="grT">
 <button type="button" class="gr-x" aria-label="إغلاق">×</button>${TREE}
-<h2 id="grT" dir="ltr">Merry Christmas</h2><div class="gr-y">2027</div>
-<p>كل سنة وأنت طيب، وسنة جديدة كلها نجاح وفرح</p>
+<h2 id="grT" dir="ltr">MERRY</h2><div class="gr-c" dir="ltr">CHRISTMAS 2027</div>
+<p class="gr-ar">كل سنة وإنتم طيبين</p>
 <button type="button" class="gr-pen">${PEN} اكتب رسالة</button>
 <form hidden><textarea maxlength="500" aria-label="رسالتك" placeholder="اكتب رسالتك هنا..."></textarea>
 <p class="gr-note">رسالتك هتوصل لصاحب المنصة بس، ومعاها اسمك وإيميلك.</p>
 <button type="submit" class="gr-main">إرسال</button></form>
 <p class="gr-msg" role="status"></p>
-<button type="button" class="gr-main gr-go">ادخل المنصة</button></div>`;
+<button type="button" class="gr-main gr-go">ادخل المنصة</button>
+<p class="gr-tag">#كل_حاجة_بتبدأ_بذرة</p></div>`;
   document.body.appendChild(box);
   const q = s => box.querySelector(s), form = q('form'), msg = q('.gr-msg');
   const close = () => {
