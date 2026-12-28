@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>رسايل التهنئة · KERO</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<style>
+body{margin:0;background:#030b24;color:#eaf6ff;font:18px/1.8 'Segoe UI',Tahoma,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid #00e5ff;background:none;color:#00e5ff;padding:6px 18px}
+article{background:#06194a;border:1px solid rgba(0,229,255,.3);border-radius:16px;padding:14px 18px;margin:14px 0}
+small{color:#9cc3e6;display:block}
+.t{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<script src="firebase-config.js"></script>
+</head>
+<body>
+<main>
+<h1>رسايل التهنئة</h1>
+<p id="state">بنحمّل...</p>
+<button id="in" hidden>دخول بحساب جوجل</button> <button id="out" hidden>خروج</button>
+<div id="list"></div>
+</main>
+<script type="module">
+const b='https://www.gstatic.com/firebasejs/10.14.1/';
+const [A,B,F]=await Promise.all(['app','auth','firestore'].map(n=>import(b+'firebase-'+n+'.js')));
+const app=A.initializeApp(window.KERO_FIREBASE),auth=B.getAuth(app),db=F.getFirestore(app);
+const $=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+let stop=null;
+$('in').onclick=()=>B.signInWithPopup(auth,new B.GoogleAuthProvider()).catch(()=>{$('state').textContent='الدخول ما تمش، جرّب تاني'});
+$('out').onclick=()=>B.signOut(auth);
+B.onAuthStateChanged(auth,u=>{
+  if(stop){stop();stop=null}
+  $('list').replaceChildren();$('in').hidden=!!u;$('out').hidden=!u;
+  if(!u){$('state').textContent='سجّل دخولك بحساب صاحب المنصة';return}
+  $('state').textContent='بنحمّل...';
+  stop=F.onSnapshot(F.query(F.collection(db,'greetings'),F.orderBy('at','desc')),s=>{
+    $('state').textContent=s.size?'عدد الرسايل: '+s.size:'لسه مفيش رسايل';
+    $('list').replaceChildren(...s.docs.map(d=>{
+      const m=d.data(),a=el('article'),del=el('button','','مسح');
+      del.onclick=()=>{if(confirm('تمسح الرسالة دي؟'))F.deleteDoc(d.ref)};
+      a.append(el('strong','',m.name||m.email),el('small','',m.email+(m.at?' · '+m.at.toDate().toLocaleString('ar-EG'):'')),el('p','t',m.text),del);
+      return a}));
+  },()=>{$('state').textContent='الحساب ده مش مسموح له يشوف الرسايل: '+u.email});
+});
+</script>
+</body>
+</html>

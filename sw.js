@@ -1,7 +1,7 @@
 // KERO platform service worker: caches the app shell so the platform opens fast and works offline.
 // Bump VERSION whenever you publish a new index.html so installed apps pick it up.
-const VERSION = "kero-v3";
-const SHELL = ["index.html", "manifest.json", "icon-192.png", "icon-512.png", "firebase-config.js", "ai-config.js"];
+const VERSION = "kero-v4";
+const SHELL = ["index.html", "manifest.json", "icon-192.png", "icon-512.png", "firebase-config.js", "ai-config.js", "greet.js"];
 const BASE = new URL("./", self.location).pathname;           // e.g. /kerolosbishay10/
 const SHELL_PATHS = [BASE, ...SHELL.map((p) => BASE + p)];
 
