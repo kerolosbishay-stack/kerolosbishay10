@@ -1,7 +1,6 @@
 // KERO: New Year greeting popup. Messages are readable only by the platform owner (see Firestore rules).
 const cfg = window.KERO_FIREBASE || {}, stub = window.KERO_GREET_STUB;
-const UNTIL = Date.parse('2027-01-20T23:59:59+02:00'); // the popup stops showing after this date
-const SEEN = 'kero-greet-2027-';
+const UNTIL = Date.parse('2027-01-01T00:00:00+02:00'); // midnight at the end of 31/12/2026, Cairo time
 
 const CSS = `
 .gr{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.82)}
@@ -28,9 +27,7 @@ const PEN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
 
 let box = null;
 function show(user, send) {
-  let seen = false;
-  try { seen = localStorage.getItem(SEEN + user.uid); } catch (e) {}
-  if (box || seen || Date.now() > UNTIL) return;
+  if (box || Date.now() >= UNTIL) return; // shows on every visit until UNTIL
   if (!document.getElementById('grCss')) {
     const st = document.createElement('style'); st.id = 'grCss'; st.textContent = CSS; document.head.appendChild(st);
   }
@@ -48,10 +45,7 @@ function show(user, send) {
 <p class="gr-tag">#كل_حاجة_بتبدأ_بذرة</p></div>`;
   document.body.appendChild(box);
   const q = s => box.querySelector(s), form = q('form'), msg = q('.gr-msg');
-  const close = () => {
-    try { localStorage.setItem(SEEN + user.uid, '1'); } catch (e) {}
-    remove();
-  };
+  const close = remove;
   q('.gr-x').onclick = q('.gr-go').onclick = close;
   box.onkeydown = e => { if (e.key === 'Escape') close(); };
   q('.gr-pen').onclick = () => { q('.gr-pen').hidden = q('.gr-go').hidden = true; form.hidden = false; q('textarea').focus(); };
